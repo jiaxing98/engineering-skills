@@ -31,29 +31,28 @@ engineering-skills/
 
 ## Using a Skill
 
-Copy the complete skill directory into the project-level skill
-directory supported by your AI coding agent. Keep the `SKILL.md` file
-with any `assets/` and `reference/` directories; the instructions link
-to those supporting files when they are needed.
+Install skills from a target project with the
+[Skills CLI](https://skills.sh). It installs the selected skill and
+its supporting `assets/` and `reference/` directories together.
 
-For example, from a project that sits beside this repository:
+The CLI requires Node.js 22.20 or newer. To choose skills and a coding
+agent interactively, run:
 
 ```bash
-mkdir -p .agents/skills
-cp -R ../engineering-skills/skills/adr .agents/skills/
-cp -R ../engineering-skills/skills/git-practice .agents/skills/
+npx skills add jiaxing98/engineering-skills
 ```
 
-In PowerShell:
+To install a specific skill for Codex without the interactive selector:
 
-```powershell
-New-Item -ItemType Directory -Force .agents/skills
-Copy-Item ../engineering-skills/skills/adr -Destination .agents/skills -Recurse
-Copy-Item ../engineering-skills/skills/git-practice -Destination .agents/skills -Recurse
+```bash
+npx skills add jiaxing98/engineering-skills --skill adr -a codex
+npx skills add jiaxing98/engineering-skills --skill git-practice -a codex
 ```
 
-Use the skill directory and discovery mechanism documented by your
-agent if it differs from `.agents/skills/`.
+Run the commands from the target project. Omit `--skill` to choose from
+all skills in this repository, or use the CLI's agent selector for an
+agent other than Codex. Add `-g` only when the skills should be
+available across projects.
 
 ## Skill Notes
 
@@ -88,4 +87,5 @@ changes.
 ## References
 
 - [Agent Skills specification](https://agentskills.io/specification)
+- [Skills CLI](https://github.com/vercel-labs/skills)
 - [Git documentation](https://git-scm.com/doc)
